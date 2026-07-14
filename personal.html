@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    form{
+        background-color: rgb(182, 241, 241);
+        
+    }
+</style>
+<body>
+    <form action="submit.php" method="post">
+        <fieldset>
+            <legend>Personal Details</legend>
+            Full Name: <input type="text" placeholder="Enter the Full name"><br><br>
+            Age: <input type="number"><br><br>
+            Mob.No: <input type="tel" pattern="[0-9]{10}" maxlength="10" required title="please enter a valid 10-digit phone number"><br><br>
+            E-mail <input type="email" placeholder="email@.com"><br><br>
+        </fieldset>
+        <fieldset>
+            <legend>Health Details</legend>
+            <label for="bgroup" >Blood Group:</label>
+            <select name="bgroup" id="bgroup" required >
+            <!-- <option value="">----select----</option> -->
+            <option value="A+">A+</option>
+            <option value="A-" selected>A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            </select><br><br>
+            <input type="checkbox"> is Diabetic <br><br>
+            <input type="submit" value="Submit" >
+            <input type="reset" value="Reset">
+            
+        </fieldset>
+    </form>
+</body>
+</html>

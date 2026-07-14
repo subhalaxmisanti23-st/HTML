@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!-- The `lang` attribute is crucial for accessibility and SEO, telling screen readers and search engines the page's language. -->
+<html lang="en">
+<head>
+    <!-- The `<head>` section contains meta-information about the document that isn't displayed on the page itself. -->
+
+
+    <!-- This tag specifies the character encoding for the document. UTF-8 is the standard and supports all characters. -->
+    <meta charset="UTF-8">
+
+
+    <!-- The viewport meta tag is essential for responsive design, ensuring the page scales correctly on different devices. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <!-- The `<title>` tag is a primary SEO element. It appears in the browser tab and as the main headline in search engine results. -->
+    <title>Comprehensive HTML5 Form Demo for Students</title>
+
+
+    <!-- The description meta tag provides a summary of the page's content for search engines. It's often shown below the title in search results. -->
+    <meta name="description" content="An educational demonstration of all major HTML5 form elements, tags, and attributes without CSS, focusing on semantics, accessibility, and SEO best practices.">
+
+
+    <!-- Keywords are less critical for modern SEO but can still be included to indicate the page's topics. -->
+    <meta name="keywords" content="HTML, HTML5, Form, SEO, Accessibility, Web Development, Education">
+
+
+    <!-- The author meta tag specifies the creator of the page. -->
+    <meta name="author" content="Gemini AI">
+
+
+    <!-- The canonical link tag tells search engines the "preferred" version of a URL, which is important for avoiding duplicate content issues. -->
+    <link rel="canonical" href="https://example.com/html5-form-demo">
+
+
+</head>
+<body>
+
+
+    <!-- Semantic header tag for introductory content. -->
+    <header>
+        <h1>HTML5 Form Elements Demonstration</h1>
+        <p>This form showcases various input types and attributes for educational purposes. All styling is default browser styling.</p>
+        <hr>
+    </header>
+
+
+    <!-- The main content of the page should be wrapped in the `<main>` tag. -->
+    <main>
+        <!--
+            The <form> element is the container for all form controls.
+            - `action`: The URL where the form data will be sent. A "#" means it submits to the same page.
+            - `method`: The HTTP method to use. "POST" is used for submitting data that will create or update a resource. "GET" would append data to the URL.
+            - `enctype`: Specifies how the form-data should be encoded when submitting it to the server. "multipart/form-data" is required for file uploads.
+            - `autocomplete`: Can be set to "on" or "off" to control browser autofill for the entire form.
+            - `novalidate`: A boolean attribute that prevents the browser from validating the form fields upon submission.
+        -->
+        <form action="#" method="get" enctype="multipart/form-data" autocomplete="on" id="question-creation-form">
+
+
+            <!--
+                The `<fieldset>` element is used to group related elements in a form.
+                The `<legend>` element provides a caption for the `<fieldset>`. This is great for accessibility and organization.
+            -->
+            <fieldset>
+                <legend>Subject and Module Information</legend>
+
+
+                <!-- The `<label>` tag is crucial for accessibility. The `for` attribute links it to the input's `id`, so clicking the label focuses on the input. -->
+                <p>
+                    <label for="subject-select">Subject:</label><br>
+                    <!--
+                        The `<select>` element creates a dropdown list.
+                        - `id`: A unique identifier, used by the label.
+                        - `name`: The name sent to the server with the selected value.
+                        - `required`: Makes this field mandatory.
+                    -->
+                    <select id="subject-select" name="subject_id" required>
+                        <!-- `<optgroup>` is used to group related options. -->
+                        <optgroup label="Computer Science">
+                            <!-- `value`: The actual data sent to the server. The text between the tags is what the user sees. -->
+                            <option value="501" selected>Design and Development (BTCS-T-PE-501)</option>
+                            <option value="502">Data Structures (BTCS-T-PE-502)</option>
+                        </optgroup>
+                        <optgroup label="Mechanical Engineering">
+                            <option value="601">Thermodynamics (BTME-T-PE-601)</option>
+                            <option value="601">Thermodynamics (BTME-T-PE-601)</option>
+                        </optgroup>
+                    </select>
+                </p>
+
+
+                <p>
+                    <label for="module-name">Module Name:</label><br>
+                    <!--
+                        `<input type="text">` is a standard single-line text input.
+                        - `placeholder`: Hint text that disappears when the user starts typing.
+                        - `value`: A pre-filled value for the input.
+                        - `maxlength`: The maximum number of characters allowed.
+                        - `size`: The visible width of the input in characters.
+                    -->
+                    <input type="text" id="module-name" name="module" placeholder="e.g., Quiz (Module-1)" value="Quiz (Module-1)" maxlength="50" size="8">
+                </p>
+
+
+                <p>
+                    <label for="difficulty-level">Difficulty Level:</label><br>
+                    <!-- `<datalist>` provides "autocomplete" suggestions for an input field. The input's `list` attribute must match the datalist's `id`. -->
+                    <input list="difficulty-suggestions" id="difficulty-level" name="difficulty_lvl" value="">
+                    <datalist id="difficulty-suggestions">
+                        <option value="Easy">
+                        <option value="Medium">
+                        <option value="Hard">
+                        <option value="Expert">
+                    </datalist>
+                </p>
+            </fieldset>
+
+
+            <fieldset>
+                <legend>Question Details</legend>
+                <p>
+                    <label for="question-text">Question:</label><br>
+                    <!--
+                        The `<textarea>` element is for multi-line text input.
+                        - `rows`: The visible number of text lines.
+                        - `cols`: The visible width of the text area.
+                    -->
+                    <textarea id="question-text" name="question" rows="5" cols="6" required>
+                        Q30) Which OSI layer maps directly to the Internet (IP) layer of TCP/IP?
+                    </textarea>
+                </p>
+
+
+                <p>
+                    <label for="question-attachment">Attach Image (Optional):</label><br>
+                    <!--
+                        `<input type="file">` allows users to select a file.
+                        - `accept`: Specifies the file types the user can pick from.
+                    -->
+                    <input type="file" id="question-attachment" name="attachment" accept="image/png, image/jpeg, image/jpg">
+                </p>
+            </fieldset>
+
+
+            <fieldset>
+                <legend>Answer Options (Select the correct one)</legend>
+                <!--
+                    `<input type="radio">` allows selecting one option from a group.
+                    All radio buttons in a group must have the same `name` attribute.
+                    - `checked`: A boolean attribute to pre-select an option.
+                -->
+                <p>
+                    <input type="radio" id="optionA" name="correct_answer" value="A">
+                    <label for="optionA">A)</label>
+                    <label for="optionA">Transport</label>
+                </p>
+                <p>
+                    <input type="radio" id="optionB" name="correct_answer" value="B">
+                    <label for="optionB">B)</label>
+                    <input type="text" id="option-text-B" name="option_text_B" value="Session" size="40">
+                </p>
+                <p>
+                    <input type="radio" id="optionC" name="correct_answer" value="C">
+                    <label for="optionC">C)</label>
+                    <input type="text" id="option-text-C" name="option_text_C" value="Network" size="40">
+                </p>
+                <p>
+                    <input type="radio" id="optionD" name="correct_answer" value="D">
+                    <label for="optionD">D)</label>
+                    <input type="text" id="option-text-D" name="option_text_D" value="Data Link" size="40">
+                </p>
+            </fieldset>
+
+
+            <fieldset>
+                <legend>Other Input Demonstrations</legend>
+                <!--
+                    `<input type="checkbox">` allows selecting zero or more options.
+                -->
+                 <p>
+                    Tags:
+                    <input type="checkbox" id="tag1" name="tags" value="networking">
+                    <label for="tag1">Networking</label>
+                    <input type="checkbox" id="tag2" name="tags" value="osi-model" checked>
+                    <label for="tag2">OSI Model</label>
+                    <input type="checkbox" id="tag3" name="tags" value="tcp-ip" checked>
+                    <label for="tag3">TCP/IP</label>
+                 </p>
+                <p>
+                    <label for="review-date">Review Date:</label>
+                    <input type="date" id="review-date" name="review_date">
+                </p>
+                <p>
+                    <label for="question-points">Points:</label>
+                    <!-- `type="number"` provides a control for entering numbers. `min` and `max` set the range. -->
+                    <input type="number" id="question-points" name="points" min="1" max="100" value="10">
+                </p>
+                 <p>
+                    <label for="difficulty-slider">Confidence Level (1-10):</label>
+                    <!-- `type="range"` creates a slider control. -->
+                    <input type="range" id="difficulty-slider" name="confidence" min="1" max="120" value="7">
+                </p>
+                <p>
+                    <label for="email-author">Author's Email (for notifications):</label>
+                    <!-- `type="email"` provides automatic validation for email format. -->
+                    <input type="email" id="email-author" name="author_email" placeholder="name@example.com">
+                </p>
+                 <p>
+                    <label for="password-lock">Lock with Password:</label>
+                    <!-- `type="password"` masks the characters being entered. -->
+                    <input type="password" id="password-lock" name="question_password" minlength="8" required>
+                </p>
+            </fieldset>
+
+
+            <hr>
+
+
+            <!-- The `<button>` element is more flexible than `<input type="submit">`. -->
+            <button type="submit">Submit Question</button>
+
+
+            <!-- `type="reset"` will clear all form fields to their initial values. -->
+            <button type="reset">Reset Form</button>
+
+
+            <!-- A hidden input can be used to send data that the user doesn't see or modify, like a session token or ID. -->
+            <input type="hidden" id="questionId" name="question_id" value="q-12345">
+        </form>
+    </main>
+
+
+    <!-- Semantic footer tag for closing content. -->
+    <footer>
+        <hr>
+        <p><small>&copy; 2025 Your School Name. All Rights Reserved.</small></p>
+    </footer>
+
+
+</body>
+</html>
